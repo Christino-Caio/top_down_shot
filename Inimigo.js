@@ -22,6 +22,8 @@ class Inimigo{
 
     }
 
+    //trocar movimento por while??
+
     movimento(jogadorX,jogadorY){
         let speed =2;
 
@@ -44,7 +46,7 @@ class Inimigo{
 
         }else if(this.#Py < jogadorX){
             //posição X menor que a do jogador
-            this.#Py = this.#Py +speed;
+            this.#Py = this.#Py+speed;
 
         }
 

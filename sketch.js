@@ -17,8 +17,8 @@ function draw() {
     j.show();
     j.movimento();
 
-    //b.show();
-    //b.movimento(j.getPx(),j.getPy());
+    b.show();
+    b.movimento(j.getPx(),j.getPy());
 }
 
 
