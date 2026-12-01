@@ -18,7 +18,7 @@ class Inimigo{
     show(){
 
         fill(this.cor);
-        square(this.#Px,this.#Py,50);
+        circle(this.#Px,this.#Py,50);
 
     }
 
@@ -40,11 +40,11 @@ class Inimigo{
         
         if(this.#Py > jogadorY){
 
-            this.#PY = this.#PY - speed;
+            this.#Py = this.#Py - speed;
 
-        }else if(this.#PY < jogadorX){
+        }else if(this.#Py < jogadorX){
             //posição X menor que a do jogador
-            this.#Px = this.#Px +speed;
+            this.#Py = this.#Py +speed;
 
         }
 

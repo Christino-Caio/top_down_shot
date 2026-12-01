@@ -1,6 +1,6 @@
 let j = new Player(200,300,"green");
 
-let b = new Inimigo(700,600,"dark blue");
+let b = new Inimigo(700,600,"blue");
 
 
 function setup() {
@@ -16,6 +16,9 @@ function draw() {
 
     j.show();
     j.movimento();
+
+    //b.show();
+    //b.movimento(j.getPx(),j.getPy());
 }
 
 

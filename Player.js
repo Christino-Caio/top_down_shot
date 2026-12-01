@@ -80,4 +80,13 @@ class Player{
 
     }
 
+    getPx(){
+
+        return this.#Px;
+    }
+
+    getPy(){
+
+        return this.#Py;
+    }
 }
