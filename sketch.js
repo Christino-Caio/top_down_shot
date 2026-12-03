@@ -1,12 +1,14 @@
-let j = new Player(200,300,"green",1);
+let j;
 
-let b = new Inimigo(700,600,"blue",2);
+let b;
 
 
 function setup() {
     createCanvas(800, 600);
 
     angleMode(DEGREES)
+    j = new Player(200,300,"green");
+    b = new Inimigo(700,600,"blue");
 }
 
 function draw() {
@@ -16,9 +18,16 @@ function draw() {
 
     j.showP();
     j.movimento();
+    j.atualizarTiros();
+
 
     b.showI();
     b.movimento(j.getPx(),j.getPy());
 }
 
+function mousePressed() {
+  if (mouseButton === LEFT) {
+    j.atirar();
+  }
+}
 

@@ -45,4 +45,9 @@ class Entidade {
   getTipo() {
     return this.constructor.name; // Retorna "Nave", "Bala" ou "Entidade"
   }
+
+  setCor(cor){
+    return this.cor = cor;
+
+  }
 }
