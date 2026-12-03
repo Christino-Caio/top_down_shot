@@ -7,7 +7,7 @@ class Player extends Entidade{
 
 
     constructor(Px,Py,cor){
-        super(this.#Px,this.#Py,this.cor);
+        super(Px,Py,cor);
         this.#Px = Px;
         this.#Py = Py;
         this.cor =cor;
@@ -24,21 +24,25 @@ class Player extends Entidade{
         if(keyIsDown(UP_ARROW)){
 
             this.#Py = this.#Py - speed;
+            this.setPosY(this.#Py);
         }
 
         if(keyIsDown(DOWN_ARROW)){
 
             this.#Py = this.#Py + speed;
+            this.setPosY(this.#Py);
         }
 
         if(keyIsDown(LEFT_ARROW)){
 
             this.#Px = this.#Px - speed;
+            this.setPosX(this.#Px);
         }
         
         if(keyIsDown(RIGHT_ARROW)){
 
             this.#Px = this.#Px + speed;
+            this.setPosX(this.#Px);
         }
 
         //se for pra direita, volta pela esquerda;

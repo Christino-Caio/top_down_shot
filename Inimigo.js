@@ -27,28 +27,32 @@ class Inimigo{
     movimento(jogadorX,jogadorY){
         let speed =2;
 
-        //posição X maior que a do jogador
-        if(this.#Px > jogadorX){
+        if(this.#Px!=(jogadorX+ 25) && this.#Py!=(jogadorY+ 25)){   
+            //posição X maior que a do jogador
+            if(this.#Px > (jogadorX + 25)){
 
-            this.#Px = this.#Px - speed;
+                this.#Px = this.#Px - speed;
 
-        }else if(this.#Px < jogadorX){
-            //posição X menor que a do jogador
-            this.#Px = this.#Px +speed;
+            }else if(this.#Px < jogadorX + 25){
+                //posição X menor que a do jogador
+                this.#Px = this.#Px +speed;
 
+            }
+            
+            //para posição Y
+            
+            if(this.#Py > (jogadorY + 25)){
+
+                this.#Py = this.#Py - speed;
+
+            }else if(this.#Py < (jogadorY + 25)){
+                //posição X menor que a do jogador
+                this.#Py = this.#Py+speed;
+
+            }
         }
-        
-        //para posição Y
-        
-        if(this.#Py > jogadorY){
 
-            this.#Py = this.#Py - speed;
-
-        }else if(this.#Py < jogadorX){
-            //posição X menor que a do jogador
-            this.#Py = this.#Py+speed;
-
-        }
+       
 
     }
 
