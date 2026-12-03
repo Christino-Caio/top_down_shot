@@ -1,4 +1,4 @@
-class Player{
+class Player extends Entidade{
 
     #Px;
     #Py;
@@ -7,22 +7,14 @@ class Player{
 
 
     constructor(Px,Py,cor){
-
+        super(this.#Px,this.#Py,this.cor);
         this.#Px = Px;
         this.#Py = Py;
         this.cor =cor;
+        
 
     }
 
-
-    show(){
-
-        fill(this.cor);
-        square(this.#Px,this.#Py,50);
-
-        cursor(CROSS)
-
-    }
 
     movimento(){
         let speed =3;
