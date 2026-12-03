@@ -1,9 +1,8 @@
 class Bala extends Entidade {
 
-    cor;
 
-  constructor(x, y, angulo, cor = "yellow") {
-    super(x, y, cor);
+  constructor(x, y, angulo, cor="yellow") {
+    super(x, y, "yellow");
     this.angulo = angulo;
     this.velocidade = 10;
     this.cor = cor;
@@ -25,6 +24,6 @@ class Bala extends Entidade {
   foraDaTela() {
     let x = this.getPosX();
     let y = this.getPosY();
-    return (x < 0 || x > width || y < 0 || y > height);
+    return (x < 0 || x > 800 || y < 0 || y > 600);
   }
 }

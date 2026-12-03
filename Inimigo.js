@@ -11,16 +11,20 @@ class Inimigo extends Entidade{
         this.#Px = Px;
         this.#Py = Py;
         this.cor =cor;
+        this.corOriginal = cor; // Guarda a original
+        this.tempoPiscando = 0; // Contador de frames para piscar
+        this.vida = 5;
 
     }
 
 
 
     //trocar movimento por while??
+    //while não deu certo. voltar para os if e else.
 
     movimento(jogadorX,jogadorY){
         let speed =2;
-
+        // + 25 para garantir que o inimigo (circulo) se encontre no centro do jogador
         if(this.#Px!=(jogadorX+ 25) || this.#Py!=(jogadorY+ 25)){   
             //posição X maior que a do jogador
             if(this.#Px > (jogadorX + 25)){
@@ -50,8 +54,33 @@ class Inimigo extends Entidade{
             }
         }
 
-       
+    }
 
+     // Indicador que o inimigo recebeu dano
+    levarDano() {
+        this.cor = "red";
+        this.tempoPiscando = 10; // Fica vermelho por 10 frames
+        this.vida = this.vida -1;
+    }
+
+    // para o inimigo ser empurrado ao tocar o jogador
+    empurrar(dx, dy) {
+        this.#Px += dx;
+        this.#Py += dy;
+        this.setPosX(this.#Px);
+        this.setPosY(this.#Py);
+    }
+
+
+    // Reescreve ShowI para alternar se recebeu dano ou não
+    showI() {
+        if (this.tempoPiscando > 0) {
+            this.tempoPiscando--;
+            if (this.tempoPiscando === 0) {
+                this.cor = this.corOriginal;
+            }
+        }
+        super.showI(); // volta a cor original apos os frame
     }
 
 }

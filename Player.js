@@ -12,9 +12,22 @@ class Player extends Entidade{
         this.#Py = Py;
         this.cor =cor;
         this.balas = []; //armazena disparos
+        this.vida = 3;
         
 
     }
+
+    levarDano(){
+        this.vida = this.vida -1;
+    }
+
+    empurrar(dx,dy){
+        this.#Px = this.#Px + dx;
+        this.#Py = this.#Py + dy;
+        this.setPosX(this.#Px);
+        this.setPosY(this.#Py); 
+    }
+
 
 
     movimento(){
@@ -124,18 +137,34 @@ class Player extends Entidade{
   }
 
   // Função para movimentar e desenhar as balas ativas
-  atualizarTiros() {
+  
+  atualizarTiros(inimigo) {
     for (let i = this.balas.length - 1; i >= 0; i--) {
-      this.balas[i].mover();
-      this.balas[i].mostrar();
+        let bala = this.balas[i];
+        bala.mover();
+        bala.mostrar();
 
-      if (this.balas[i].foraDaTela()) {
-        this.balas.splice(i, 1);
-      }
+        if (bala.foraDaTela()) {
+            this.balas.splice(i, 1);
+        }
+
+        //adicionado para detectar colisão com o inimigo
+        //pega os valores da distancia da bala do inimigo
+        let distancia = dist(
+            bala.getPosX(),
+            bala.getPosY(),
+            inimigo.getPosX(),
+            inimigo.getPosY()
+        );
+
+        // Raio do inimigo (25) + Raio da bala (5) = 30
+        if (distancia < 30) {
+            inimigo.levarDano();      // Faz o inimigo piscar em vermelho
+            this.balas.splice(i, 1);  // Remove a bala que acertou
+            continue;                 // Pula para a próxima bala
+        }
     }
+    
   }
-
-
-
 
 }
