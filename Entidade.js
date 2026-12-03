@@ -3,17 +3,30 @@ class Entidade {
   #posY;
   cor;
 
+
   constructor(x, y,cores) {
     this.#posX = x;
     this.#posY = y;
     this.cor = cores;
   }
-   show(){
 
+    //mostra jogador
+   showP(){
+      
         fill(this.cor);
         square(this.#posX,this.#posY,50);
 
-        cursor(CROSS)
+        cursor(CROSS);
+        
+
+    }
+
+    //mostra inimigo
+    showI(){ 
+        fill(this.cor);
+        circle(this.#posX,this.#posY,50);
+
+        
 
     }
 
