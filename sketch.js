@@ -1,28 +1,38 @@
 let j;
 
-let b;
-
+//let b;
+let inimigos = [];
 
 function setup() {
     createCanvas(800, 600);
 
     angleMode(DEGREES)
     j = new Player(200,300,"green");
-    b = new Inimigo(700,600,"blue");
+    //b = new Inimigo(700,600,"blue");
+
+    //gera o primeiro inimigo
+    geraInimigos();
+    
+    
 }
 
 function draw() {
     background(220);
+    if(frameCount% 120 ===0){
+      geraInimigos();
+    }
 
     text("X:"+mouseX+" Y:"+mouseY,50,50);
 
     j.showP();
     j.movimento();
-    j.atualizarTiros(b);
+    j.atualizarTiros(inimigos);
+    fill("green")
+    text("Vida Player: " + j.vida + " | Pontos: " + j.getPontos(), 50, 70);
 
 
-    b.showI();
-    b.movimento(j.getPx(),j.getPy());
+    //b.showI();
+    //b.movimento(j.getPx(),j.getPy());
 
     //checa a colisão entre os objetos;
     verificarDano();
@@ -34,39 +44,73 @@ function mousePressed() {
   }
 }
 
+//gerador de inimigos
+
+function geraInimigos(){
+  let x,y;
+  let lado = floor(random(3));
+
+  //por cima
+  if(lado ===0){
+    x = random(0,800);
+    y = -10;
+  }else if(lado===1){
+    //pela direita
+    x = 810;
+    y = random(0,600);
+  }else{
+    //pela esquerda
+    x = -10;
+    y= random(0,600);
+  }
+
+  inimigos.push(new Inimigo(x,y,"blue"));
+
+}
+
 //checa colisao do player com inimigo e tira vida
 function verificarDano() {
     // Só atualiza o inimigo se ele ainda tiver vida
-    if (b.vida > 0) {
-        j.atualizarTiros(b);
-        b.showI();
-        b.movimento(j.getPx(), j.getPy());
 
-        // colisa joga x ini; pega o centro dos objetos para determinar o limite da colisao
-        let centroPlayerX = j.getPx() + 25;
-        let centroPlayerY = j.getPy() + 25;
+    for(let i = inimigos.length-1; i>=0; i--){
+      let inimigo = inimigos[i]
 
-        let centroInimigoX = b.getPosX();
-        let centroInimigoY = b.getPosY();
+      if (inimigo) {
+        if(inimigo.vida>0){
+          //j.atualizarTiros(inimigo);
+          inimigo.showI();
+          inimigo.movimento(j.getPx(), j.getPy());
 
-        let distancia = dist(centroPlayerX, centroPlayerY, centroInimigoX, centroInimigoY);
+          // colisa joga x ini; pega o centro dos objetos para determinar o limite da colisao
+          let centroPlayerX = j.getPx() + 25;
+          let centroPlayerY = j.getPy() + 25;
 
-        // Soma dos raios (25 + 25 = 50); se o objeto estiver dentro do limite do raio
-        if (distancia < 50) {
-            j.levarDano();
+          let centroInimigoX = inimigo.getPosX();
+          let centroInimigoY = inimigo.getPosY();
 
-            // Calcula o ângulo do impacto para empurrar em direções opostas
-            let angulo = atan2(centroPlayerY - centroInimigoY, centroPlayerX - centroInimigoX);
-            let forcaEmpurrao = 40;
+          let distancia = dist(centroPlayerX, centroPlayerY, centroInimigoX, centroInimigoY);
 
-            let empurraoX = cos(angulo) * forcaEmpurrao;
-            let empurraoY = sin(angulo) * forcaEmpurrao;
+          // Soma dos raios (25 + 25 = 50); se o objeto estiver dentro do limite do raio
+          if (distancia < 50) {
+              j.levarDano();
 
-            // jogador e inimigo são empurrados em direções diferentes
-            j.empurrar(empurraoX, empurraoY);
-            b.empurrar(-empurraoX, -empurraoY);
+              // Calcula o ângulo do impacto para empurrar em direções opostas
+              let angulo = atan2(centroPlayerY - centroInimigoY, centroPlayerX - centroInimigoX);
+              let forcaEmpurrao = 40;
+
+              let empurraoX = cos(angulo) * forcaEmpurrao;
+              let empurraoY = sin(angulo) * forcaEmpurrao;
+
+              // jogador e inimigo são empurrados em direções diferentes
+              j.empurrar(empurraoX, empurraoY);
+              inimigo.empurrar(-empurraoX, -empurraoY);
+          }
+        }else{
+          j.setPontos(2);
+          inimigos.splice(i,1);    
         }
-    }
+      }
+  }
 
     if (j.vida <= 0) {
         fill("red");
@@ -74,5 +118,5 @@ function verificarDano() {
         text("GAME OVER", 310, 300);
         noLoop(); // Pausa o jogo
     }
-  }
+}
 

@@ -3,7 +3,7 @@ class Player extends Entidade{
     #Px;
     #Py;
     cor;
-
+    #pontos
 
 
     constructor(Px,Py,cor){
@@ -13,7 +13,7 @@ class Player extends Entidade{
         this.cor =cor;
         this.balas = []; //armazena disparos
         this.vida = 3;
-        
+        this.#pontos = 0;
 
     }
 
@@ -28,32 +28,42 @@ class Player extends Entidade{
         this.setPosY(this.#Py); 
     }
 
+    getPontos(){
+        return this.#pontos;
+    }
 
+    setPontos(ponto){
+        this.#pontos = this.#pontos + ponto;
+    }
+
+    removePontos(ponto){
+        this.#pontos = this.#pontos - ponto;
+    }
 
     movimento(){
         let speed =3;
 
         
 
-        if(keyIsDown(UP_ARROW)){
+        if(keyIsDown(UP_ARROW ) || keyIsDown('w')){
 
             this.#Py = this.#Py - speed;
             this.setPosY(this.#Py);
         }
 
-        if(keyIsDown(DOWN_ARROW)){
+        if(keyIsDown(DOWN_ARROW) || keyIsDown('s')){
 
             this.#Py = this.#Py + speed;
             this.setPosY(this.#Py);
         }
 
-        if(keyIsDown(LEFT_ARROW)){
+        if(keyIsDown(LEFT_ARROW) || keyIsDown('a')){
 
             this.#Px = this.#Px - speed;
             this.setPosX(this.#Px);
         }
         
-        if(keyIsDown(RIGHT_ARROW)){
+        if(keyIsDown(RIGHT_ARROW) || keyIsDown('d')){
 
             this.#Px = this.#Px + speed;
             this.setPosX(this.#Px);
@@ -140,31 +150,42 @@ class Player extends Entidade{
   
   atualizarTiros(inimigo) {
     for (let i = this.balas.length - 1; i >= 0; i--) {
+        let inimigos;
+        let distancia;
         let bala = this.balas[i];
         bala.mover();
         bala.mostrar();
 
         if (bala.foraDaTela()) {
             this.balas.splice(i, 1);
+            continue;
         }
 
-        //adicionado para detectar colisão com o inimigo
-        //pega os valores da distancia da bala do inimigo
-        let distancia = dist(
-            bala.getPosX(),
-            bala.getPosY(),
-            inimigo.getPosX(),
-            inimigo.getPosY()
-        );
+        
+        
+        
+        for(let k = inimigo.length-1; k>=0; k--){
+            inimigos = inimigo[k];
 
-        // Raio do inimigo (25) + Raio da bala (5) = 30
-        if (distancia < 30) {
-            inimigo.levarDano();      // Faz o inimigo piscar em vermelho
-            this.balas.splice(i, 1);  // Remove a bala que acertou
-            continue;                 // Pula para a próxima bala
-        }
+            //adicionado para detectar colisão da bala com o inimigo
+            //pega os valores da distancia da bala e do inimigo
+            if(inimigos && inimigos.vida>0){
+                distancia = dist(
+                bala.getPosX(),
+                bala.getPosY(),
+                inimigos.getPosX(),
+                inimigos.getPosY()
+                );
+            }
+            
+
+            // Raio do inimigo (25) + Raio da bala (5) = 30
+            if (distancia < 30) {
+                inimigos.levarDano();      // Faz o inimigo piscar em vermelho
+                this.balas.splice(i, 1);  // Remove a bala que acertou
+                break;                 //para de chegar inimigo
+            }
+        }  
     }
-    
   }
-
 }
