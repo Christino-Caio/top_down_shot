@@ -2,6 +2,7 @@ let j;
 
 //let b;
 let inimigos = [];
+let pacoteVida = [];
 
 function setup() {
     createCanvas(800, 600);
@@ -36,6 +37,8 @@ function draw() {
 
     //checa a colisão entre os objetos;
     verificarDano();
+    //verifica drop de vida
+    verificarPV();
 }
 
 function mousePressed() {
@@ -107,6 +110,10 @@ function verificarDano() {
           }
         }else{
           j.setPontos(2);
+          let drop = inimigo.droparItem();
+          if(drop!= null){
+            pacoteVida.push(drop);
+          }
           inimigos.splice(i,1);    
         }
       }
@@ -118,5 +125,27 @@ function verificarDano() {
         text("GAME OVER", 310, 300);
         noLoop(); // Pausa o jogo
     }
+}
+
+function verificarPV(){
+  for(let i = pacoteVida.length-1;i >=0;i--){
+    let pacote = pacoteVida[i];
+    pacote.showPack();
+
+    let centroPlayerX=j.getPosX() +25;
+    let centroPlayerY=j.getPosY() +25;
+
+    let distancia = dist(centroPlayerX, 
+    centroPlayerY, pacote.getPosX(), 
+    pacote.getPosY());
+      
+      //distancia do jogador ao pacote de vida;
+    if(distancia<35){
+      j.vida = j.vida + pacote.valorCura;
+      pacoteVida.splice(i,1);
+    }
+      
+  }
+
 }
 

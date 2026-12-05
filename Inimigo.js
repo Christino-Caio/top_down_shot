@@ -82,5 +82,13 @@ class Inimigo extends Entidade{
         }
         super.showI(); // volta a cor original apos os frame
     }
+    //funçao para dropar vida
+    droparItem(){
+        
+        if(floor(random(10))===0){
+            return new PacoteVida(this.#Px, this.#Py);
+        }
+        return null;
+    }
 
 }
